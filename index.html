@@ -33,7 +33,13 @@
   .cap-tab:hover { background: #1e2021; color: #fff; }
   .cap-tab[aria-selected="true"] { background: #304451; color: #fff; border-left-color: #7495ab; }
   .cap-tab:focus-visible { outline: 2px solid #7495ab; outline-offset: -2px; }
-  @media (min-width: 768px) { .cap-panel.cap-inactive { display: none; } }
+  /* All panels share one grid cell, so the box is always as tall as the
+     tallest panel and does not resize when the tab changes. */
+  @media (min-width: 768px) {
+    .cap-panels { display: grid; }
+    .cap-panels > .cap-panel { grid-area: 1 / 1; }
+    .cap-panel.cap-inactive { visibility: hidden; }
+  }
   /* Zero top/side padding on the four menu-linked sections so the inner
      card sits flush with the nav and the viewport edges (mirrors the
      full-bleed treatment of the mobile main hero). */
@@ -221,7 +227,7 @@
       <button type="button" role="tab" id="cap-tab-5" aria-controls="cap-panel-5" aria-selected="false" tabindex="-1" class="cap-tab text-left px-6 py-5 font-label-caps text-[13px] tracking-[0.08em] uppercase">Control where agents send data</button>
     </div>
 
-    <div class="md:col-span-8 bg-surface-container">
+    <div class="cap-panels md:col-span-8 bg-surface-container">
       <!-- 1 -->
       <div class="cap-panel p-8 md:p-12 border-b-thick_border md:border-b-0 border-primary" role="tabpanel" id="cap-panel-1" aria-labelledby="cap-tab-1">
         <div class="flex flex-wrap items-center gap-3 mb-5">
