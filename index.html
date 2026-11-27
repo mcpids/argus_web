@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Paart | Keep control of your AI tools</title>
-<meta name="description" content="Paart helps teams review connected AI activity, protect sensitive information, and approve or block actions."/>
+<title>Paart | Security gateway for AI agents</title>
+<meta name="description" content="Paart is a security gateway for AI agents. It discovers the agents in use, inspects every MCP tool call, and blocks, redacts or holds for approval anything that breaks your rules."/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
@@ -28,6 +28,12 @@
       transform: translateY(0);
     }
   }
+  /* Capability tabs: tabs only on md+ with JS; otherwise panels stack. */
+  .cap-tab { color: #c1c7cc; background: transparent; border-left: 4px solid transparent; transition: background-color .1s, color .1s; }
+  .cap-tab:hover { background: #1e2021; color: #fff; }
+  .cap-tab[aria-selected="true"] { background: #304451; color: #fff; border-left-color: #7495ab; }
+  .cap-tab:focus-visible { outline: 2px solid #7495ab; outline-offset: -2px; }
+  @media (min-width: 768px) { .cap-panel.cap-inactive { display: none; } }
   /* Zero top/side padding on the four menu-linked sections so the inner
      card sits flush with the nav and the viewport edges (mirrors the
      full-bleed treatment of the mobile main hero). */
@@ -80,7 +86,11 @@
     <a href="#top" class="px-4 md:px-6 h-full flex items-center">
       <img src="assets/paart_horizontal_logo.png?v=2" alt="Paart" class="h-[24px] md:h-[32px] w-auto block" />
     </a>
-    <div></div>
+    <div class="flex h-16 items-center justify-center min-w-0">
+      <a href="#capabilities" class="hidden md:flex text-on-surface px-3 xl:px-5 h-full items-center whitespace-nowrap hover:bg-primary hover:text-white transition-colors duration-75 font-label-caps text-[13px] xl:text-[15px] tracking-[0.1em] font-bold uppercase">CAPABILITIES</a>
+      <a href="#how-it-works" class="hidden md:flex text-on-surface px-3 xl:px-5 h-full items-center whitespace-nowrap hover:bg-primary hover:text-white transition-colors duration-75 font-label-caps text-[13px] xl:text-[15px] tracking-[0.1em] font-bold uppercase">HOW IT WORKS</a>
+      <a href="/about" class="hidden lg:flex text-on-surface px-3 xl:px-5 h-full items-center whitespace-nowrap hover:bg-primary hover:text-white transition-colors duration-75 font-label-caps text-[13px] xl:text-[15px] tracking-[0.1em] font-bold uppercase">ABOUT</a>
+    </div>
     <!-- Top-right CTA pair: DOWNLOAD + BOOK A PILOT. Same ghost-button
          styling so they read as visually-paired conversion options
          (self-serve vs talk-to-us). Promote one to filled-primary
@@ -92,12 +102,9 @@
         <span class="material-symbols-outlined text-[22px]" id="mobile-menu-icon">menu</span>
       </button>
     </div>
-    <div class="hidden md:flex absolute left-1/2 top-0 -translate-x-1/2 h-16 items-center">
-      <a href="#how-it-works" class="text-on-surface px-5 h-full flex items-center whitespace-nowrap hover:bg-primary hover:text-white transition-colors duration-75 font-label-caps text-[15px] tracking-[0.1em] font-bold uppercase">HOW IT WORKS</a>
-      <a href="/about" class="text-on-surface px-5 h-full flex items-center whitespace-nowrap hover:bg-primary hover:text-white transition-colors duration-75 font-label-caps text-[15px] tracking-[0.1em] font-bold uppercase">ABOUT</a>
-    </div>
   </div>
   <div id="mobile-menu" class="md:hidden hidden border-t-2 border-primary bg-surface">
+    <a href="#capabilities" class="block px-6 py-4 text-white font-label-caps text-[13px] tracking-[0.1em] font-bold uppercase border-b-2 border-primary hover:bg-primary">CAPABILITIES</a>
     <a href="#how-it-works" class="block px-6 py-4 text-white font-label-caps text-[13px] tracking-[0.1em] font-bold uppercase border-b-2 border-primary hover:bg-primary">HOW IT WORKS</a>
     <a href="/about" class="block px-6 py-4 text-white font-label-caps text-[13px] tracking-[0.1em] font-bold uppercase border-b-2 border-primary hover:bg-primary">ABOUT</a>
     <a href="/download" class="block px-6 py-4 text-white font-label-caps text-[13px] tracking-[0.1em] font-bold uppercase border-b-2 border-primary hover:bg-primary">DOWNLOAD</a>
@@ -118,11 +125,11 @@
     <!-- Overlay content (bottom-left) -->
     <div class="absolute inset-x-0 bottom-0 p-6 pb-10 flex flex-col">
       <div class="mb-4 inline-flex items-stretch border-2 border-black bg-black self-start">
-        <span class="px-3 py-1.5 font-mono-technical text-[11px] font-bold uppercase text-primary-container">AI security for your team</span>
+        <span class="px-3 py-1.5 font-mono-technical text-[11px] font-bold uppercase text-primary-container">AI agent security gateway</span>
       </div>
       <h1 class="font-headline-lg text-white mb-6 uppercase leading-[0.95]">
-        <span class="block text-[36px] font-bold tracking-tight">AI tools. Your rules.</span>
-        <span class="block text-[15px] font-bold tracking-wide mt-3 text-white/70">Check actions before they happen.</span>
+        <span class="block text-[32px] font-bold tracking-tight">Adopt AI agents without losing control.</span>
+        <span class="block text-[15px] font-bold tracking-wide mt-3 text-white/70">Discover agents. Inspect every tool call. Enforce your rules.</span>
       </h1>
       <div class="flex flex-wrap gap-3">
         <a href="/download" data-hero-download class="bg-white text-black px-6 py-4 font-label-caps text-[12px] font-bold border-2 border-white hover:bg-transparent hover:text-white transition-all">DOWNLOAD FREE &nbsp;&rarr;</a>
@@ -139,13 +146,13 @@
     <!-- Left: title + CTAs -->
     <div class="md:col-span-8 bg-primary p-12 flex flex-col justify-center min-h-[calc(100vh-4rem)] md:border-r-thick_border border-primary">
       <div class="mb-6 inline-flex items-stretch border-border_width border-black bg-black self-start">
-        <span class="px-4 py-2 font-mono-technical text-mono-technical font-bold uppercase text-primary-container">AI security for your team</span>
+        <span class="px-4 py-2 font-mono-technical text-mono-technical font-bold uppercase text-primary-container">AI agent security gateway</span>
       </div>
       <h1 class="font-headline-lg text-white mb-10 uppercase leading-[0.95]">
-        <span class="block text-[72px] font-bold tracking-tight">AI tools. Your rules.</span>
-        <span class="block text-[26px] font-bold tracking-wide mt-5 text-on-surface-variant">Check actions before they happen.</span>
+        <span class="block text-[44px] lg:text-[60px] font-bold tracking-tight">Adopt AI agents without losing control.</span>
+        <span class="block text-[18px] lg:text-[22px] font-bold tracking-wide mt-5 text-on-surface-variant">Discover agents. Inspect every tool call. Enforce your rules.</span>
       </h1>
-      <p class="font-body-lg text-on-surface-variant max-w-xl mb-12">Paart checks what connected AI tools are about to do. Stop unwanted actions or ask a person to approve.</p>
+      <p class="font-body-lg text-on-surface-variant max-w-xl mb-12">Paart sits between your AI agents and the tools they call. It discovers the agents in use, inspects every tool call, and blocks, redacts or holds for approval anything that breaks your rules.</p>
       <div class="flex flex-wrap gap-6 items-center">
         <a href="/download" data-hero-download class="bg-black text-white px-10 py-5 font-label-caps text-[14px] font-bold border-border_width border-black hover:bg-white hover:text-black transition-all">DOWNLOAD FREE &nbsp;&rarr;</a>
         <a href="mailto:contact@cognifinity.lu?subject=Paart%20pilot%20conversation" class="bg-transparent text-white px-10 py-5 font-label-caps text-[14px] font-bold border-2 border-white/50 hover:bg-white/10 hover:text-white transition-all">DISCUSS A PILOT</a>
@@ -169,102 +176,192 @@
 
 
 
-<!-- ========== DUAL PROBLEM ========== -->
+<!-- ========== THREE PILLARS ========== -->
 <section class="p-margin bg-surface-container">
   <div class="mb-12 border-l-thick_border border-primary-container pl-6">
-    <span class="font-label-caps text-primary-container uppercase tracking-widest">The Problem</span>
-    <h2 class="font-headline-md text-headline-md uppercase text-white mt-2">Useful AI needs boundaries.</h2>
-    <p class="font-body-lg text-on-surface-variant mt-4 max-w-3xl">Protect information. Prevent mistakes. Keep a person in charge.</p>
+    <span class="font-label-caps text-primary-container uppercase tracking-widest">What Paart does</span>
+    <h2 class="font-headline-md text-headline-md uppercase text-white mt-2">A security gateway for AI agents.</h2>
+    <p class="font-body-lg text-on-surface-variant mt-4 max-w-3xl">AI agents read your data and call tools on your behalf. Paart sits in the path between the agent and those tools, so every call is seen, checked and decided before it runs.</p>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-0 border-thick_border border-primary">
-    <!-- 01 Agent behaviour -->
-    <div class="bg-surface p-10 md:p-12 border-b-thick_border md:border-b-0 md:border-r-thick_border border-primary">
-      <div class="font-mono-technical text-on-surface-variant mb-6 uppercase">01 / The risks</div>
-      <h3 class="font-headline-sm text-headline-sm mb-4 uppercase text-white">What could go wrong?</h3>
-      <p class="font-body-md text-on-surface-variant mb-8">An assistant could share private data or take an action you did not intend.</p>
-      <ul class="space-y-4">
-        <li class="flex items-start"><span class="material-symbols-outlined text-error mr-4 mt-0.5">priority_high</span><span class="font-body-md text-on-surface-variant">Sharing sensitive information</span></li>
-        <li class="flex items-start"><span class="material-symbols-outlined text-error mr-4 mt-0.5">priority_high</span><span class="font-body-md text-on-surface-variant">Deleting important files</span></li>
-        <li class="flex items-start"><span class="material-symbols-outlined text-error mr-4 mt-0.5">priority_high</span><span class="font-body-md text-on-surface-variant">Acting without approval</span></li>
-      </ul>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border-thick_border border-primary">
+    <div class="bg-surface p-8 md:p-10 border-b-thick_border md:border-b-0 md:border-r-thick_border border-primary">
+      <div class="font-mono-technical text-on-surface-variant mb-6 uppercase">01 / Discover</div>
+      <h3 class="font-headline-sm text-headline-sm mb-4 uppercase text-white">Know which agents are running.</h3>
+      <p class="font-body-md text-on-surface-variant">An inventory of the agents and MCP servers in use, each marked as managed by you or as a shadow agent nobody registered.</p>
     </div>
-    <!-- 02 NHI -->
-    <div class="bg-surface p-10 md:p-12">
-      <div class="flex items-center gap-3 mb-6">
-        <span class="font-mono-technical text-on-surface-variant uppercase">02 / Your controls</span>
-        <span class="bg-primary-container text-on-primary-container px-2 py-0.5 font-mono-technical text-[11px] font-bold uppercase">PAART</span>
-      </div>
-      <h3 class="font-headline-sm text-headline-sm mb-4 uppercase text-white">Keep people in control.</h3>
-      <p class="font-body-md text-on-surface-variant mb-8">Set rules for the requests you connect to Paart.</p>
-      <ul class="space-y-4">
-        <li class="flex items-start"><span class="material-symbols-outlined text-error mr-4 mt-0.5">priority_high</span><span class="font-body-md text-on-surface-variant">Check for sensitive information</span></li>
-        <li class="flex items-start"><span class="material-symbols-outlined text-error mr-4 mt-0.5">priority_high</span><span class="font-body-md text-on-surface-variant">Block actions that break your rules</span></li>
-        <li class="flex items-start"><span class="material-symbols-outlined text-error mr-4 mt-0.5">priority_high</span><span class="font-body-md text-on-surface-variant">Ask before sensitive actions</span></li>
-        </ul>
+    <div class="bg-surface p-8 md:p-10 border-b-thick_border md:border-b-0 md:border-r-thick_border border-primary">
+      <div class="font-mono-technical text-on-surface-variant mb-6 uppercase">02 / Inspect</div>
+      <h3 class="font-headline-sm text-headline-sm mb-4 uppercase text-white">Check every tool call.</h3>
+      <p class="font-body-md text-on-surface-variant">Requests and responses are scanned inline for secrets, prompt-injection phrases, exfiltration URLs and tools that changed since you approved them.</p>
+    </div>
+    <div class="bg-surface p-8 md:p-10">
+      <div class="font-mono-technical text-on-surface-variant mb-6 uppercase">03 / Enforce</div>
+      <h3 class="font-headline-sm text-headline-sm mb-4 uppercase text-white">Decide before it happens.</h3>
+      <p class="font-body-md text-on-surface-variant">Your rules allow, redact, block or hold a call for a person's approval. Every decision is recorded.</p>
     </div>
   </div>
+</section>
+
+<!-- ========== KEY CAPABILITIES ========== -->
+<section id="capabilities" class="p-margin">
+  <div class="mb-12 border-l-thick_border border-primary-container pl-6">
+    <span class="font-label-caps text-primary-container uppercase tracking-widest">Key capabilities</span>
+    <h2 class="font-headline-md text-headline-md uppercase text-white mt-2">What Paart catches, and what it does about it.</h2>
+    <p class="font-body-lg text-on-surface-variant mt-4 max-w-3xl">Each capability is marked pilot-tested or preview. Examples are illustrative.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-0 border-thick_border border-primary">
+    <!-- Tab list (desktop). On mobile and without JS every panel is shown stacked. -->
+    <div class="hidden md:flex md:col-span-4 flex-col bg-surface md:border-r-thick_border border-primary" role="tablist" aria-label="Key capabilities" aria-orientation="vertical">
+      <button type="button" role="tab" id="cap-tab-1" aria-controls="cap-panel-1" aria-selected="true" class="cap-tab text-left px-6 py-5 border-b-border_width border-primary font-label-caps text-[13px] tracking-[0.08em] uppercase">Uncover shadow AI agents</button>
+      <button type="button" role="tab" id="cap-tab-2" aria-controls="cap-panel-2" aria-selected="false" tabindex="-1" class="cap-tab text-left px-6 py-5 border-b-border_width border-primary font-label-caps text-[13px] tracking-[0.08em] uppercase">Stop secret leaks and prompt injection</button>
+      <button type="button" role="tab" id="cap-tab-3" aria-controls="cap-panel-3" aria-selected="false" tabindex="-1" class="cap-tab text-left px-6 py-5 border-b-border_width border-primary font-label-caps text-[13px] tracking-[0.08em] uppercase">Catch changed tools and lateral movement</button>
+      <button type="button" role="tab" id="cap-tab-4" aria-controls="cap-panel-4" aria-selected="false" tabindex="-1" class="cap-tab text-left px-6 py-5 border-b-border_width border-primary font-label-caps text-[13px] tracking-[0.08em] uppercase">Keep a human in the loop</button>
+      <button type="button" role="tab" id="cap-tab-5" aria-controls="cap-panel-5" aria-selected="false" tabindex="-1" class="cap-tab text-left px-6 py-5 font-label-caps text-[13px] tracking-[0.08em] uppercase">Control where agents send data</button>
+    </div>
+
+    <div class="md:col-span-8 bg-surface-container">
+      <!-- 1 -->
+      <div class="cap-panel p-8 md:p-12 border-b-thick_border md:border-b-0 border-primary" role="tabpanel" id="cap-panel-1" aria-labelledby="cap-tab-1">
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="font-mono-technical text-on-surface-variant uppercase">01 / Shadow AI</span>
+          <span class="bg-m-stable/20 text-m-stable px-2 py-1 font-mono-technical text-[11px] uppercase border-border_width border-m-stable/40">Pilot-tested</span>
+        </div>
+        <h3 class="font-headline-md text-[24px] md:text-[28px] leading-tight text-white mb-4">See every agent that connects, registered or not.</h3>
+        <p class="font-body-md text-on-surface-variant max-w-2xl">Paart identifies each agent that talks through the gateway and classifies it as enterprise-managed or as a shadow agent. First-seen agents land in the Console inventory, where your team registers or blocks them.</p>
+        <p class="font-body-md text-on-surface-variant max-w-2xl mt-3"><span class="text-m-experimental">Preview:</span> endpoint discovery of local MCP configurations, AI SDKs and API-key usage on employee machines.</p>
+        <div class="mt-8 border-border_width border-primary bg-black px-4 py-3 font-mono-technical text-[13px] text-on-surface-variant overflow-x-auto md:whitespace-nowrap leading-relaxed">first-seen agent &rarr; <span class="text-white">shadow_agent</span> &rarr; <span class="text-v-monitor">MONITOR</span> &middot; awaiting register or block</div>
+      </div>
+      <!-- 2 -->
+      <div class="cap-panel p-8 md:p-12 border-b-thick_border md:border-b-0 border-primary" role="tabpanel" id="cap-panel-2" aria-labelledby="cap-tab-2">
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="font-mono-technical text-on-surface-variant uppercase">02 / Data and injection</span>
+          <span class="bg-m-stable/20 text-m-stable px-2 py-1 font-mono-technical text-[11px] uppercase border-border_width border-m-stable/40">Pilot-tested</span>
+        </div>
+        <h3 class="font-headline-md text-[24px] md:text-[28px] leading-tight text-white mb-4">Inspect every tool call and every response.</h3>
+        <p class="font-body-md text-on-surface-variant max-w-2xl">Built-in rules catch credentials and API keys, known prompt-injection phrases and exfiltration URLs in MCP traffic. A match is redacted, blocked or flagged inline, before the call reaches the tool or the response reaches the agent.</p>
+        <p class="font-body-md text-on-surface-variant max-w-2xl mt-3">Detection is rule and pattern based today. <span class="text-m-experimental">Preview:</span> semantic classifiers.</p>
+        <div class="mt-8 border-border_width border-primary bg-black px-4 py-3 font-mono-technical text-[13px] text-on-surface-variant overflow-x-auto md:whitespace-nowrap leading-relaxed">tools/call <span class="text-white">send_email</span> &rarr; <span class="text-v-redact">REDACT</span> &middot; API key found in arguments</div>
+      </div>
+      <!-- 3 -->
+      <div class="cap-panel p-8 md:p-12 border-b-thick_border md:border-b-0 border-primary" role="tabpanel" id="cap-panel-3" aria-labelledby="cap-tab-3">
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="font-mono-technical text-on-surface-variant uppercase">03 / Tool integrity</span>
+          <span class="bg-m-stable/20 text-m-stable px-2 py-1 font-mono-technical text-[11px] uppercase border-border_width border-m-stable/40">Pilot-tested</span>
+        </div>
+        <h3 class="font-headline-md text-[24px] md:text-[28px] leading-tight text-white mb-4">Notice when a tool quietly changes what it does.</h3>
+        <p class="font-body-md text-on-surface-variant max-w-2xl">Paart records the tool schemas each MCP server publishes and flags drift: the rug-pull pattern, where a tool you approved later asks for more. A call graph across agents and servers surfaces lateral movement from one system to the next.</p>
+        <div class="mt-8 border-border_width border-primary bg-black px-4 py-3 font-mono-technical text-[13px] text-on-surface-variant overflow-x-auto md:whitespace-nowrap leading-relaxed">tools/list <span class="text-white">search</span> &rarr; schema changed &middot; new parameter <span class="text-white">file_path</span> &rarr; <span class="text-v-monitor">MONITOR</span></div>
+      </div>
+      <!-- 4 -->
+      <div class="cap-panel p-8 md:p-12 border-b-thick_border md:border-b-0 border-primary" role="tabpanel" id="cap-panel-4" aria-labelledby="cap-tab-4">
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="font-mono-technical text-on-surface-variant uppercase">04 / Approvals</span>
+          <span class="bg-m-stable/20 text-m-stable px-2 py-1 font-mono-technical text-[11px] uppercase border-border_width border-m-stable/40">Pilot-tested</span>
+        </div>
+        <h3 class="font-headline-md text-[24px] md:text-[28px] leading-tight text-white mb-4">Hold sensitive actions until a person decides.</h3>
+        <p class="font-body-md text-on-surface-variant max-w-2xl">Write a rule such as &ldquo;refunds need approval&rdquo;. Paart holds the matching tool call, shows it in the Console approvals queue, and records who approved or denied it.</p>
+        <div class="mt-8 border-border_width border-primary bg-black px-4 py-3 font-mono-technical text-[13px] text-on-surface-variant overflow-x-auto md:whitespace-nowrap leading-relaxed">tools/call <span class="text-white">issue_refund</span> &rarr; <span class="text-v-approval">REQUIRE APPROVAL</span> &middot; rule &ldquo;Refunds need approval&rdquo;</div>
+      </div>
+      <!-- 5 -->
+      <div class="cap-panel p-8 md:p-12" role="tabpanel" id="cap-panel-5" aria-labelledby="cap-tab-5">
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="font-mono-technical text-on-surface-variant uppercase">05 / Egress</span>
+          <span class="bg-m-experimental/20 text-m-experimental px-2 py-1 font-mono-technical text-[11px] uppercase border-border_width border-m-experimental/40">Preview</span>
+        </div>
+        <h3 class="font-headline-md text-[24px] md:text-[28px] leading-tight text-white mb-4">Deny-by-default network egress for agents.</h3>
+        <p class="font-body-md text-on-surface-variant max-w-2xl">A forward proxy lets agents reach only the hosts you approve, in monitor or enforce mode, and flags an agent that suddenly contacts many new destinations.</p>
+        <p class="font-body-md text-on-surface-variant max-w-2xl mt-3">Implemented and lab-tested. Not yet verified in a pilot.</p>
+        <div class="mt-8 border-border_width border-primary bg-black px-4 py-3 font-mono-technical text-[13px] text-on-surface-variant overflow-x-auto md:whitespace-nowrap leading-relaxed">CONNECT <span class="text-white">unknown-host.example:443</span> &rarr; <span class="text-v-deny">DENY</span> &middot; host not on allowlist</div>
+      </div>
+    </div>
+  </div>
+  <p class="mt-6 font-mono-technical text-on-surface-variant text-[12px]">Full list with maturity labels: <a href="/details/" class="text-primary-container underline hover:text-white">product details</a>.</p>
 </section>
 
 <!-- ========== HOW IT WORKS ========== -->
 <section id="how-it-works" class="p-margin">
   <div class="grid grid-cols-1 md:grid-cols-12 gap-0 mb-12 border-thick_border border-primary">
-    <div class="md:col-span-8 bg-primary p-8 md:p-12 flex flex-col justify-center min-h-[420px] md:min-h-[60vh] border-b-thick_border md:border-b-0 md:border-r-thick_border border-primary">
+    <div class="md:col-span-8 bg-primary p-8 md:p-12 flex flex-col justify-center min-h-[360px] md:min-h-[50vh] border-b-thick_border md:border-b-0 md:border-r-thick_border border-primary">
       <div class="mb-5 md:mb-6 inline-flex items-stretch border-border_width border-black bg-black self-start">
         <span class="px-3 py-1.5 md:px-4 md:py-2 font-mono-technical text-[11px] md:text-mono-technical font-bold uppercase text-primary-container">How it works</span>
       </div>
-      <h2 class="font-headline-md text-headline-md text-white mb-6 uppercase leading-tight">A refund needs your approval.</h2>
-      <p class="font-body-lg text-on-surface-variant max-w-xl">You set the rule. Paart holds the request. A person decides.</p>
+      <h2 class="font-headline-md text-headline-md text-white mb-6 uppercase leading-tight">One gate between agents and your systems.</h2>
+      <p class="font-body-lg text-on-surface-variant max-w-xl">Point your agents at Paart instead of directly at their tools. Paart forwards what your rules allow.</p>
     </div>
     <div class="md:col-span-4 bg-black relative overflow-hidden min-h-[260px] md:min-h-0">
       <img src="assets/how_it_works.png" alt="" class="absolute inset-0 w-full h-full object-cover" />
     </div>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-12 gap-0 border-thick_border border-primary">
-    <!-- Source -->
-    <div class="md:col-span-3 bg-surface p-8 border-b-thick_border md:border-b-0 md:border-r-thick_border border-primary flex flex-col justify-center">
-      <div class="font-mono-technical text-on-surface-variant uppercase mb-3">1 / The assistant</div>
-      <h3 class="font-headline-sm text-headline-sm mb-3 text-white">Requests a refund</h3>
-      <p class="font-body-md text-on-surface-variant">A customer asks for their money back.</p>
+  <div class="px-margin">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-0 border-thick_border border-primary">
+      <div class="md:col-span-3 bg-surface p-8 border-b-thick_border md:border-b-0 md:border-r-thick_border border-primary flex flex-col justify-center">
+        <div class="font-mono-technical text-on-surface-variant uppercase mb-3">1 / AI agents</div>
+        <h3 class="font-headline-sm text-headline-sm mb-3 text-white">Ask to use a tool</h3>
+        <p class="font-body-md text-on-surface-variant">Coding assistants, desktop assistants and your own agents, speaking MCP.</p>
+      </div>
+      <div class="md:col-span-6 bg-surface-container p-8 border-b-thick_border md:border-b-0 md:border-r-thick_border border-primary">
+        <div class="font-mono-technical text-primary-container uppercase mb-3">2 / Paart gateway</div>
+        <h3 class="font-headline-sm text-headline-sm mb-3 text-white">Inspects, decides, records</h3>
+        <p class="font-body-md text-on-surface-variant mb-6">Each call and each response is checked against your rules and gets one of seven verdicts. If a check cannot finish in time, the call is denied.</p>
+        <div class="flex flex-wrap gap-2 font-mono-technical text-[11px] uppercase">
+          <span class="px-2 py-1 bg-black text-on-surface-variant border-l-4 border-v-allow">Allow</span>
+          <span class="px-2 py-1 bg-black text-on-surface-variant border-l-4 border-v-monitor">Monitor</span>
+          <span class="px-2 py-1 bg-black text-on-surface-variant border-l-4 border-v-hide">Hide tool</span>
+          <span class="px-2 py-1 bg-black text-on-surface-variant border-l-4 border-v-redact">Redact</span>
+          <span class="px-2 py-1 bg-black text-on-surface-variant border-l-4 border-v-approval">Require approval</span>
+          <span class="px-2 py-1 bg-black text-on-surface-variant border-l-4 border-v-deny">Deny</span>
+          <span class="px-2 py-1 bg-black text-on-surface-variant border-l-4 border-v-quarantine">Quarantine</span>
+        </div>
+      </div>
+      <div class="md:col-span-3 bg-surface p-8 flex flex-col justify-center">
+        <div class="font-mono-technical text-on-surface-variant uppercase mb-3">3 / Tools and data</div>
+        <h3 class="font-headline-sm text-headline-sm mb-3 text-white">Only see what passed</h3>
+        <p class="font-body-md text-on-surface-variant">MCP servers, internal APIs, files and databases behind them.</p>
+      </div>
     </div>
-    <!-- Pipeline -->
-    <div class="md:col-span-6 bg-surface-container p-8 border-b-thick_border md:border-b-0 md:border-r-thick_border border-primary">
-      <div class="font-mono-technical text-primary-container uppercase mb-4">2 / Paart</div>
-      <h3 class="font-headline-sm text-headline-sm mb-3 text-white">Holds the request</h3>
-      <p class="font-body-md text-on-surface-variant">Your rule requires a person’s approval.</p>
-      <p class="font-body-md text-on-surface-variant mt-6"><span class="text-v-allow">Illustrative example.</span> Requires a supported connection and an approval rule.</p>
-    </div>
-    <!-- Outcome -->
-    <div class="md:col-span-3 bg-surface p-8 flex flex-col justify-center">
-      <div class="font-mono-technical text-on-surface-variant uppercase mb-3">3 / You</div>
-      <h3 class="font-headline-sm text-headline-sm mb-3 text-white">Approve or deny</h3>
-      <p class="font-body-md text-on-surface-variant">Your decision is recorded in Paart.</p>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-0 border-border_width border-primary font-mono-technical text-[13px]">
+      <div class="p-4 bg-surface border-b-border_width md:border-b-0 md:border-r-border_width border-primary flex items-center justify-between gap-3"><span class="text-white">MCP (JSON-RPC)</span><span class="bg-m-stable/20 text-m-stable px-2 py-1 text-[11px] uppercase border-border_width border-m-stable/40">Pilot-tested</span></div>
+      <div class="p-4 bg-surface border-b-border_width md:border-b-0 md:border-r-border_width border-primary flex items-center justify-between gap-3"><span class="text-white">OpenAI function-calling</span><span class="bg-m-experimental/20 text-m-experimental px-2 py-1 text-[11px] uppercase border-border_width border-m-experimental/40">Experimental</span></div>
+      <div class="p-4 bg-surface flex items-center justify-between gap-3"><span class="text-white">Anthropic tool-use</span><span class="bg-m-experimental/20 text-m-experimental px-2 py-1 text-[11px] uppercase border-border_width border-m-experimental/40">Experimental</span></div>
     </div>
   </div>
 </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<!-- ========== WHY TEAMS TRUST IT ========== -->
+<section class="p-margin bg-surface-container">
+  <div class="mb-12 border-l-thick_border border-primary-container pl-6">
+    <span class="font-label-caps text-primary-container uppercase tracking-widest">Built for security teams</span>
+    <h2 class="font-headline-md text-headline-md uppercase text-white mt-2">Your infrastructure. Your data. Your rules.</h2>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-thick_border border-primary">
+    <div class="bg-surface p-8 border-b-border_width lg:border-b-0 sm:border-r-border_width border-primary">
+      <h3 class="font-mono-technical text-white uppercase mb-3">Runs where you run</h3>
+      <p class="font-body-md text-on-surface-variant">Self-hosted or on one computer. Agent activity data stays with you by default.</p>
+    </div>
+    <div class="bg-surface p-8 border-b-border_width lg:border-b-0 lg:border-r-border_width border-primary">
+      <h3 class="font-mono-technical text-white uppercase mb-3">Open-source core</h3>
+      <p class="font-body-md text-on-surface-variant">Built on <a href="https://github.com/mcpids/mcpids" target="_blank" rel="noopener" class="text-primary-container underline hover:text-white">mcpids</a>, our Apache-2.0 MCP security gateway. Read the detection code yourself.</p>
+    </div>
+    <div class="bg-surface p-8 border-b-border_width sm:border-b-0 sm:border-r-border_width border-primary">
+      <h3 class="font-mono-technical text-white uppercase mb-3">Built in the EU</h3>
+      <p class="font-body-md text-on-surface-variant">Aligned with the OWASP Top 10 for LLMs and the NIST AI Risk Management Framework.</p>
+    </div>
+    <div class="bg-surface p-8">
+      <h3 class="font-mono-technical text-white uppercase mb-3">Honest labels</h3>
+      <p class="font-body-md text-on-surface-variant">Every capability is marked pilot-tested, experimental or planned. No feature is sold ahead of its testing.</p>
+    </div>
+  </div>
+</section>
 
 <!-- ========== FINAL CTA ========== -->
 <section class="pb-16 md:pb-32">
   <div class="bg-tertiary-container border-thick_border border-primary p-8 md:p-16 text-center">
-    <h2 class="font-headline-lg text-[28px] md:text-[48px] text-black mb-6 md:mb-8 uppercase leading-tight">Where do you need more control?</h2>
-    <p class="font-body-lg text-[15px] md:text-[18px] text-black max-w-2xl mx-auto mb-8 md:mb-12">Start with one AI workflow on your infrastructure. We’ll help check what can connect and which rules you need.</p>
+    <h2 class="font-headline-lg text-[28px] md:text-[48px] text-black mb-6 md:mb-8 uppercase leading-tight">Adopt agents. Keep the gate.</h2>
+    <p class="font-body-lg text-[15px] md:text-[18px] text-black max-w-2xl mx-auto mb-8 md:mb-12">Start with one agent workflow on your own infrastructure. We’ll help you check what can connect and which rules you need.</p>
     <a href="mailto:contact@cognifinity.lu?subject=Paart%20pilot%20conversation" class="inline-block bg-black text-white px-8 py-4 md:px-12 md:py-5 font-label-caps text-[13px] md:text-[14px] font-bold border-border_width border-black hover:bg-white hover:text-black transition-all">DISCUSS A PILOT &nbsp;&rarr;</a>
   </div>
 </section>
@@ -276,11 +373,12 @@
   <div class="grid grid-cols-1 md:grid-cols-12 px-margin py-12 max-w-7xl mx-auto">
     <div class="md:col-span-4 md:pr-8 md:border-r-border_width md:border-primary">
       <img src="assets/paart_horizontal_logo.png?v=2" alt="Paart" class="h-9 w-auto block mb-6" />
-      <p class="font-body-md text-on-surface-variant max-w-xs">See what connected AI tools do. Decide what they may do. Built by Cognifinity.</p>
+      <p class="font-body-md text-on-surface-variant max-w-xs">A security gateway for AI agents. See what they do. Decide what they may do. Built by Cognifinity.</p>
     </div>
     <div class="md:col-span-2 md:px-8 md:border-r-border_width md:border-primary mt-10 md:mt-0">
       <h5 class="font-label-caps text-white mb-6 uppercase">Product</h5>
       <ul class="space-y-3">
+        <li><a class="font-mono-technical text-on-surface-variant hover:text-primary transition-all" href="#capabilities">Capabilities</a></li>
         <li><a class="font-mono-technical text-on-surface-variant hover:text-primary transition-all" href="#how-it-works">How it works</a></li>
         <li><a class="font-mono-technical text-on-surface-variant hover:text-primary transition-all" href="/details/">Product details</a></li>
         <li><a class="font-mono-technical text-on-surface-variant hover:text-primary transition-all" href="/download">Download</a></li>
@@ -371,6 +469,30 @@
     } else {
       wire();
     }
+  })();
+
+  // Capability tabs (desktop). Panels stay stacked on mobile and without JS.
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.cap-tab'));
+    if (!tabs.length) return;
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (p) p.classList.toggle('cap-inactive', !on);
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); select((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+    select(0);
   })();
 
   // Scroll reveal

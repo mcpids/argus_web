@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>About | Paart</title>
-<meta name="description" content="Meet the people building Paart to help teams understand and control connected AI tools."/>
+<meta name="description" content="Why we build Paart, a security gateway for AI agents, and the team behind it."/>
 <link rel="canonical" href="https://paart.ai/about" />
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -34,7 +34,11 @@
     <a href="/" class="px-4 md:px-6 h-full flex items-center">
       <img src="../assets/paart_horizontal_logo.png?v=2" alt="Paart" class="h-[24px] md:h-[32px] w-auto block" />
     </a>
-    <div></div>
+    <div class="flex h-16 items-center justify-center min-w-0">
+      <a href="/#capabilities" class="hidden md:flex text-on-surface px-3 xl:px-5 h-full items-center whitespace-nowrap hover:bg-primary hover:text-white transition-colors duration-75 font-label-caps text-[13px] xl:text-[15px] tracking-[0.1em] font-bold uppercase">CAPABILITIES</a>
+      <a href="/#how-it-works" class="hidden md:flex text-on-surface px-3 xl:px-5 h-full items-center whitespace-nowrap hover:bg-primary hover:text-white transition-colors duration-75 font-label-caps text-[13px] xl:text-[15px] tracking-[0.1em] font-bold uppercase">HOW IT WORKS</a>
+      <a href="/about" aria-current="page" class="hidden lg:flex text-white px-3 xl:px-5 h-full items-center whitespace-nowrap hover:bg-primary hover:text-white transition-colors duration-75 font-label-caps text-[13px] xl:text-[15px] tracking-[0.1em] font-bold uppercase">ABOUT</a>
+    </div>
     <div class="flex items-center gap-3 self-center mr-4 md:mr-6">
       <a href="/download" class="hidden sm:inline-block bg-transparent text-white px-4 md:px-6 py-2 md:py-2.5 border-2 border-white font-label-caps text-label-caps font-bold hover:bg-white hover:text-black transition-all">DOWNLOAD</a>
       <a href="mailto:contact@cognifinity.lu?subject=Paart%20pilot%20conversation" class="hidden sm:inline-block bg-transparent text-white px-4 md:px-6 py-2 md:py-2.5 border-2 border-white font-label-caps text-label-caps font-bold hover:bg-white hover:text-black transition-all">DISCUSS A PILOT</a>
@@ -42,12 +46,9 @@
         <span class="material-symbols-outlined text-[22px]" id="mobile-menu-icon">menu</span>
       </button>
     </div>
-    <div class="hidden md:flex absolute left-1/2 top-0 -translate-x-1/2 h-16 items-center">
-      <a href="/#how-it-works" class="text-on-surface px-5 h-full flex items-center whitespace-nowrap hover:bg-primary hover:text-white transition-colors duration-75 font-label-caps text-[15px] tracking-[0.1em] font-bold uppercase">HOW IT WORKS</a>
-      <a href="/about" class="text-white px-5 h-full flex items-center whitespace-nowrap hover:bg-primary hover:text-white transition-colors duration-75 font-label-caps text-[15px] tracking-[0.1em] font-bold uppercase">ABOUT</a>
-    </div>
   </div>
   <div id="mobile-menu" class="md:hidden hidden border-t-2 border-primary bg-surface">
+    <a href="/#capabilities" class="block px-6 py-4 text-white font-label-caps text-[13px] tracking-[0.1em] font-bold uppercase border-b-2 border-primary hover:bg-primary">CAPABILITIES</a>
     <a href="/#how-it-works" class="block px-6 py-4 text-white font-label-caps text-[13px] tracking-[0.1em] font-bold uppercase border-b-2 border-primary hover:bg-primary">HOW IT WORKS</a>
     <a href="/about" class="block px-6 py-4 text-white font-label-caps text-[13px] tracking-[0.1em] font-bold uppercase border-b-2 border-primary hover:bg-primary">ABOUT</a>
     <a href="/download" class="block px-6 py-4 text-white font-label-caps text-[13px] tracking-[0.1em] font-bold uppercase border-b-2 border-primary hover:bg-primary">DOWNLOAD</a>
@@ -63,9 +64,9 @@
     <div class="mb-4 inline-flex items-stretch border-2 border-primary bg-surface-container-low self-start">
       <span class="px-3 py-1.5 font-mono-technical text-[11px] font-bold uppercase text-primary-container">ABOUT · PAART</span>
     </div>
-    <h1 class="font-headline-lg text-white uppercase leading-[0.95] mb-6">Why we build Paart</h1>
+    <h1 class="font-headline-lg text-[36px] md:text-headline-lg text-white uppercase leading-[0.95] mb-6">Why we build Paart</h1>
     <p class="font-body-lg text-on-surface-variant max-w-3xl">
-      Your team should be able to see what connected AI tools do and set limits on their actions.
+      AI agents now read company data and act on it. Security teams need a control point in that path. Paart is that control point.
     </p>
   </div>
 </section>
@@ -74,31 +75,62 @@
 <section class="px-margin py-margin md:py-16">
   <div class="max-w-4xl mx-auto">
     <div class="font-label-caps text-[12px] font-bold uppercase tracking-[0.2em] text-primary-container mb-3">VISION</div>
-    <h2 class="font-headline-md text-white mb-6">Useful AI. Clear boundaries.</h2>
+    <h2 class="font-headline-md text-headline-md text-white mb-6">Agents need a gate.</h2>
     <div class="space-y-5 max-w-3xl">
       <p class="font-body-lg text-on-surface-variant">
-        AI tools can access private data and take actions. Your team needs a way to check them.
+        An AI agent decides for itself which tools to call: read a file, query a database, send an email, issue a refund. Most security controls were built for people and for fixed applications. They do not see what an agent asks a tool to do.
       </p>
-      <p class="font-body-lg text-on-surface-variant">Review AI activity, set rules, and keep data on your own infrastructure.</p>
-      <p class="font-body-lg text-on-surface-variant"><span class="text-white">Paart</span> adds a dashboard and team controls to <span class="text-white">mcpids</span>, our open-source security gateway.</p>
+      <p class="font-body-lg text-on-surface-variant">We think the control belongs in the path itself. A gateway between the agent and its tools sees every call and every response, and can stop one before it runs.</p>
+      <p class="font-body-lg text-on-surface-variant"><span class="text-white">Paart</span> is that gateway, with a Console for agent inventory, rules and approvals. It is built on <a href="https://github.com/mcpids/mcpids" target="_blank" rel="noopener" class="text-white underline hover:text-primary-container">mcpids</a>, our open-source MCP security gateway, and it runs on your infrastructure.</p>
     </div>
+  </div>
+</section>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-0 border-thick_border border-primary mt-10">
-      <div class="bg-surface p-6 border-r-border_width border-b-border_width lg:border-b-0 border-primary">
-        <div class="font-mono-technical text-primary-container uppercase text-[12px] tracking-wider mb-2">Runs locally</div>
-        <p class="font-body-md text-on-surface-variant text-[14px]">Your AI activity data stays local by default.</p>
+<!-- ========== WHY US ========== -->
+<section class="px-margin py-margin md:py-16 bg-surface-container">
+  <div class="max-w-6xl mx-auto">
+    <div class="font-label-caps text-[12px] font-bold uppercase tracking-[0.2em] text-primary-container mb-3">WHY US</div>
+    <h2 class="font-headline-md text-headline-md text-white mb-10">Built by people who shipped the gateway first.</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border-thick_border border-primary">
+      <div class="bg-surface p-6 md:p-8 border-b-border_width md:border-b-0 md:border-r-border_width border-primary">
+        <div class="font-mono-technical text-on-surface-variant uppercase mb-4">01 / Open source first</div>
+        <h3 class="font-headline-sm text-white mb-3">The core is public.</h3>
+        <p class="font-body-md text-on-surface-variant">We wrote mcpids, an intrusion detection and prevention gateway for MCP, and released it under Apache-2.0. Paart adds the Console, approvals and team controls on top. You can read the detection code.</p>
       </div>
-      <div class="bg-surface p-6 border-r-border_width border-b-border_width lg:border-b-0 lg:border-r-border_width border-primary">
-        <div class="font-mono-technical text-primary-container uppercase text-[12px] tracking-wider mb-2">Your setup</div>
-        <p class="font-body-md text-on-surface-variant text-[14px]">Built in the EU. Runs on your infrastructure.</p>
+      <div class="bg-surface p-6 md:p-8 border-b-border_width md:border-b-0 md:border-r-border_width border-primary">
+        <div class="font-mono-technical text-on-surface-variant uppercase mb-4">02 / AI and security together</div>
+        <h3 class="font-headline-sm text-white mb-3">Both halves of the problem.</h3>
+        <p class="font-body-md text-on-surface-variant">Securing agents takes people who understand how models behave and people who run security. The founding team has two PhDs, 15+ years in AI, and a dedicated security lead.</p>
       </div>
+      <div class="bg-surface p-6 md:p-8">
+        <div class="font-mono-technical text-on-surface-variant uppercase mb-4">03 / Tested before claimed</div>
+        <h3 class="font-headline-sm text-white mb-3">Labels you can check.</h3>
+        <p class="font-body-md text-on-surface-variant">MCP inspection was verified in a pilot against four threat scenarios. Everything else is marked experimental or planned on the <a href="/details/" class="text-primary-container underline hover:text-white">product details</a> page until it is tested the same way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMPANY ========== -->
+<section class="px-margin py-margin md:py-16">
+  <div class="max-w-6xl mx-auto">
+    <div class="font-label-caps text-[12px] font-bold uppercase tracking-[0.2em] text-primary-container mb-3">COMPANY</div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-0 border-thick_border border-primary mt-6">
       <div class="bg-surface p-6 border-r-border_width border-b-border_width lg:border-b-0 border-primary">
-        <div class="font-mono-technical text-primary-container uppercase text-[12px] tracking-wider mb-2">Supported tools</div>
-        <p class="font-body-md text-on-surface-variant text-[14px]">MCP: pilot-tested. OpenAI / Anthropic: experimental.</p>
+        <div class="font-mono-technical text-primary-container uppercase text-[12px] tracking-wider mb-2">Where</div>
+        <p class="font-body-md text-on-surface-variant text-[14px]">Built in the EU.</p>
+      </div>
+      <div class="bg-surface p-6 border-b-border_width lg:border-b-0 lg:border-r-border_width border-primary">
+        <div class="font-mono-technical text-primary-container uppercase text-[12px] tracking-wider mb-2">Stage</div>
+        <p class="font-body-md text-on-surface-variant text-[14px]">Early pilot. Talk to us about running one.</p>
+      </div>
+      <div class="bg-surface p-6 border-r-border_width border-primary">
+        <div class="font-mono-technical text-primary-container uppercase text-[12px] tracking-wider mb-2">Open source</div>
+        <p class="font-body-md text-on-surface-variant text-[14px]"><a href="https://github.com/mcpids/mcpids" target="_blank" rel="noopener" class="underline hover:text-white">mcpids on GitHub</a>, Apache-2.0.</p>
       </div>
       <div class="bg-surface p-6 border-primary">
-        <div class="font-mono-technical text-primary-container uppercase text-[12px] tracking-wider mb-2">Clear limits</div>
-        <p class="font-body-md text-on-surface-variant text-[14px]">Tested and experimental features are clearly marked.</p>
+        <div class="font-mono-technical text-primary-container uppercase text-[12px] tracking-wider mb-2">Contact</div>
+        <p class="font-body-md text-on-surface-variant text-[14px] break-words"><a href="mailto:contact@cognifinity.lu?subject=Paart" class="underline hover:text-white">contact@cognifinity.lu</a></p>
       </div>
     </div>
   </div>
@@ -175,11 +207,12 @@
   <div class="grid grid-cols-1 md:grid-cols-12 px-margin py-12 max-w-7xl mx-auto">
     <div class="md:col-span-4 md:pr-8 md:border-r-border_width md:border-primary">
       <img src="../assets/paart_horizontal_logo.png?v=2" alt="Paart" class="h-9 w-auto block mb-6" />
-      <p class="font-body-md text-on-surface-variant max-w-xs">See what connected AI tools do. Decide what they may do. Built by Cognifinity.</p>
+      <p class="font-body-md text-on-surface-variant max-w-xs">A security gateway for AI agents. See what they do. Decide what they may do. Built by Cognifinity.</p>
     </div>
     <div class="md:col-span-2 md:px-8 md:border-r-border_width md:border-primary mt-10 md:mt-0">
       <h5 class="font-label-caps text-white mb-6 uppercase">Product</h5>
       <ul class="space-y-3">
+        <li><a class="font-mono-technical text-on-surface-variant hover:text-primary transition-all" href="/#capabilities">Capabilities</a></li>
         <li><a class="font-mono-technical text-on-surface-variant hover:text-primary transition-all" href="/#how-it-works">How it works</a></li>
         <li><a class="font-mono-technical text-on-surface-variant hover:text-primary transition-all" href="/download">Download</a></li>
         <li><a class="font-mono-technical text-on-surface-variant hover:text-primary transition-all" href="/demo">Demo mode</a></li>
